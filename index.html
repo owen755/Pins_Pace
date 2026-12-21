@@ -3,18 +3,239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hosting Renewal Required</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Action Required — pins-pace.vercel.app</title>
   <style>
-    body { font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #0f172a; color: #f8fafc; text-align: center; padding: 1rem; }
-    .box { max-width: 420px; background: #1e293b; padding: 2rem; border-radius: 12px; }
-    h1 { font-size: 1.4rem; margin-bottom: 0.75rem; }
-    p { color: #94a3b8; line-height: 1.5; font-size: 0.95rem; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background-color: #090d16;
+      background-image: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12), transparent 52%);
+      color: #f8fafc;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle grid backdrop */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 25%, transparent 78%);
+      mask-image: radial-gradient(circle at 50% 45%, #000 25%, transparent 78%);
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(17, 24, 39, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 2.25rem 2rem 1.75rem;
+      text-align: center;
+      box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      animation: fadeUp 0.45s ease-out both;
+    }
+
+    /* Thin top accent line */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+      opacity: 0.85;
+    }
+
+    .icon-wrap {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 1.25rem;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #fbbf24;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 1rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.9);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 4vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      margin-bottom: 0.75rem;
+    }
+
+    .description {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+    }
+
+    .meta {
+      background: rgba(9, 13, 22, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+
+    .meta-label {
+      color: #64748b;
+    }
+
+    .meta-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      word-break: break-word;
+    }
+
+    .meta-value.status {
+      color: #fcd34d;
+    }
+
+    .footer-note {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 1.1rem;
+      font-size: 0.78rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.85rem 1.35rem 1.4rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .dot {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>Hosting Renewal Required</h1>
-    <p>The complimentary hosting period for this website has ended. Service is temporarily suspended pending hosting payment.</p>
-  </div>
+  <main class="card">
+    <div class="icon-wrap" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+    </div>
+
+    <div class="badge">
+      <span class="dot"></span>
+      Service Offline
+    </div>
+
+    <h1>Action Required</h1>
+
+    <p class="description">
+      This website is currently offline for maintenance and renewal. Normal access will be restored once completed. Please check back later or contact the site administrator.
+    </p>
+
+    <div class="meta">
+      <div class="meta-row">
+        <span class="meta-label">Site</span>
+        <span class="meta-value">pins-pace.vercel.app</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Status</span>
+        <span class="meta-value status">Pending Renewal</span>
+      </div>
+    </div>
+
+    <p class="footer-note">
+      If you are the site owner, please reach out to your administrator to complete renewal and restore access.
+    </p>
+  </main>
 </body>
 </html>
